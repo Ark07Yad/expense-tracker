@@ -6,9 +6,11 @@ A local-first expense tracker. Log what you earn, spend and save; see it by week
 month, quarter and year; keep a running figure for what your investments are
 worth; and get plain, numeric suggestions about the parts that need attention.
 
-Everything lives in the browser. There is no account, no server and no sync —
-the data is stored in IndexedDB with a localStorage mirror, and nothing is ever
-sent anywhere.
+Your ledger lives in the browser. There is no account, no server and no sync —
+the data is stored in IndexedDB with a localStorage mirror. The one thing that
+can send anything off your device is the optional AI advisor: you choose the provider (or a
+model on your own computer) and see the exact summary first, and nothing goes
+until you agree to it.
 
 ```bash
 npm install && npm run dev
@@ -210,7 +212,8 @@ for one hop, because a date input is several tab stops in some engines and
 
 ## What the advisor does and does not do
 
-Every suggestion is a deterministic rule over your own entries, and each one
+This is about the built-in, rule-based suggestions; the optional AI advisor is
+separate and is the one that can contact a provider. Every suggestion is a deterministic rule over your own entries, and each one
 names a figure you can go and check — there is no model involved and nothing
 leaves the browser. Rules stay silent until there is enough history to support
 them, and anything you dismiss stays dismissed by rule identity rather than
